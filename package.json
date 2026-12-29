@@ -1,0 +1,33 @@
+{
+  "name": "relaywatch",
+  "version": "1.0.0",
+  "description": "Playwright synthetic monitoring and incident response lab",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "setup": "playwright install chromium",
+    "build": "node build.mjs",
+    "start": "npm run build && node server/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && playwright test",
+    "smoke": "npm test -- --grep @smoke",
+    "report": "playwright show-report",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "playwright": "1.66.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "0.562.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "5.9.3",
+    "esbuild": "^0.25.0",
+    "prettier": "^3.6.0"
+  }
+}
