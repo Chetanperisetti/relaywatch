@@ -153,7 +153,11 @@ export async function start(path: string, port = 0, now = Date.now) {
     async close() {
       clearInterval(timer)
       await probes.close()
-      await new Promise<void>((resolve) => server.close(() => resolve()))
+      await new Promise<void>((resolve) => {
+        server.close(() => resolve())
+        // Chromium may preconnect and never send an HTTP request on the spare socket.
+        server.closeAllConnections()
+      })
       store.db.close()
     },
   }
